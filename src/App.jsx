@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { siteContent as content } from './site-content.js';
 
 const imagePath = name => import.meta.env.BASE_URL + 'images/' + name;
@@ -27,7 +27,30 @@ function SampleLink({ item, onSample }) {
   );
 }
 
+function revealImages() {
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const image = entry.target;
+      observer.unobserve(image);
+      image.decode().catch(() => {}).finally(() => {
+        image.classList.remove('image-reveal-pending');
+        image.classList.add('image-reveal-active');
+      });
+    }
+  });
+
+  document.querySelectorAll('main img').forEach(image => {
+    image.classList.add('image-reveal-pending');
+    observer.observe(image);
+  });
+}
+
 export function App() {
+  useEffect(revealImages, []);
   const dialog = useRef(null);
   const [notice, setNotice] = useState(null);
 
