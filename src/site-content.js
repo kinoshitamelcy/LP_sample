@@ -1,6 +1,6 @@
 // 実店舗の情報が確認できたら、下の仮価格・営業時間・URLを差し替えます。
 export const siteContent = {
-  brand: 'カフェ｜制作見本',
+  brand: 'MAGOKOROカフェ｜制作見本',
   hero: {
     title: ['忙しい毎日に、', 'コーヒーでひと息。'],
     description: '静かな店内で、ほっとする時間を。',
