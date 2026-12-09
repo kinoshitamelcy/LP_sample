@@ -104,43 +104,43 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
   .menu-item--stacked { width: 100%; }
 }
 
-/* The white backing remains visible to the right of the moving image edge. */
+/* A translucent veil moves away from the left edge of each image. */
 @media (prefers-reduced-motion: no-preference) {
-  .image-reveal-pending { clip-path: inset(0 100% 0 0); }
-  .image-reveal-active { animation: image-reveal 1.25s ease-in-out both; }
+  .menu-item, .menu-item--stacked, .sample-map { position: relative; isolation: isolate; }
 
-  .photo-panel:has(> .image-reveal-pending, > .image-reveal-active),
-  .menu-item:has(> .image-reveal-pending, > .image-reveal-active),
-  .menu-item--stacked:has(> .image-reveal-pending, > .image-reveal-active),
-  .sample-map:has(> .image-reveal-pending, > .image-reveal-active) {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .photo-panel:has(> .image-reveal-pending, > .image-reveal-active) { background: white; }
-  .menu-item > img, .menu-item--stacked > img, .sample-map > img { box-shadow: none; }
-  .menu-item:has(> .image-reveal-pending, > .image-reveal-active)::before,
-  .menu-item--stacked:has(> .image-reveal-pending, > .image-reveal-active)::before,
-  .sample-map:has(> .image-reveal-pending, > .image-reveal-active)::before {
+  :is(.photo-panel, .menu-item, .menu-item--stacked, .sample-map):has(> :is(.image-reveal-pending, .image-reveal-active))::before {
     content: "";
     position: absolute;
     inset: 0 auto auto 0;
     width: 100%;
     aspect-ratio: 1.75;
-    background: white;
     border-radius: .5rem;
-    z-index: -1;
+    background: rgb(255 255 255 / 64%);
     pointer-events: none;
+    z-index: 1;
   }
-  .menu-item:has(> .image-reveal-pending, > .image-reveal-active)::before {
-    width: calc((100% - clamp(1rem, 5vw, 4rem)) * 11 / 21);
+
+  .photo-panel:has(> :is(.image-reveal-pending, .image-reveal-active))::before {
+    inset: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+    z-index: -1;
   }
-  .sample-map:has(> .image-reveal-pending, > .image-reveal-active)::before { aspect-ratio: 658 / 229; }
-  @media (max-width: 600px) {
-    .menu-item:has(> .image-reveal-pending, > .image-reveal-active)::before { width: 100%; }
+
+  .menu-item:has(> :is(.image-reveal-pending, .image-reveal-active))::before {
+    grid-area: 1 / 1;
   }
-  @keyframes image-reveal {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0 0 0 0); }
+
+  .sample-map:has(> :is(.image-reveal-pending, .image-reveal-active))::before {
+    aspect-ratio: 658 / 229;
+  }
+
+  :is(.photo-panel, .menu-item, .menu-item--stacked, .sample-map):has(> .image-reveal-active)::before {
+    animation: lift-image-veil 1.25s ease-in-out both;
+  }
+
+  @keyframes lift-image-veil {
+    from { clip-path: inset(0 0 0 0); }
+    to { clip-path: inset(0 0 0 100%); }
   }
 }
