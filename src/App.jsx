@@ -36,6 +36,7 @@ function revealImages() {
       if (!entry.isIntersecting) continue;
       const image = entry.target;
       observer.unobserve(image);
+      image.loading = 'eager';
       image.decode().catch(() => {}).finally(() => {
         image.classList.remove('image-reveal-pending');
         image.classList.add('image-reveal-active');
