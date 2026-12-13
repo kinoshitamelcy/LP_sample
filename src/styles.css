@@ -80,7 +80,7 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .hours { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .6rem; font-weight: 650; }
 .map, .sample-map img { border: 0; border-radius: .5rem; width: 100%; }
 .map { min-height: 18rem; }
-.sample-map figcaption { margin-top: .4rem; }
+.sample-map figcaption { margin-top: .4rem; padding-bottom: 1lh; }
 .social-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; margin-block: 1rem clamp(2rem, 5vw, 4rem); }
 
 .closing { display: grid; place-items: center; min-height: clamp(19rem, 37vw, 30rem); background: #e9d4b8; text-align: center; }
