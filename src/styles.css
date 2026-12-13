@@ -76,7 +76,7 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .menu-item--stacked h3 { margin-top: .5rem; }
 .menu-price { margin-block: .15rem .8rem; }
 .menu-price strong { font-size: clamp(1.45rem, 3vw, 2.2rem); }
-.access-link { color: var(--green); font-weight: 700; text-underline-offset: .3em; }
+.access-link { display: inline-block; margin-top: 1lh; color: var(--green); font-weight: 700; text-underline-offset: .3em; }
 .hours { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .6rem; font-weight: 650; }
 .map, .sample-map img { border: 0; border-radius: .5rem; width: 100%; }
 .map { min-height: 18rem; }
