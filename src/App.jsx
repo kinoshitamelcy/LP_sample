@@ -73,8 +73,6 @@ export function App() {
             <div className="hero-actions">
               <p className="hero-price">{content.offer.name} {priceText}</p>
               <a className="button" href="#menu">{content.menu.label}</a>
-              <SampleLink item={content.booking} onSample={openSample} />
-              {!content.booking.url && <p className="small-copy">{content.booking.note}</p>}
             </div>
           </div>
         </section>
