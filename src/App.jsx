@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { siteContent as content } from './site-content.js';
 
 const imagePath = name => import.meta.env.BASE_URL + 'images/' + name;
@@ -14,16 +14,6 @@ function Photo({ image, priority = false }) {
   return (
     <img src={imagePath(image.src)} alt={image.alt} loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined} />
-  );
-}
-
-function SampleLink({ item, onSample }) {
-  if (item.url) return <a className="button button--outline" href={item.url}>{item.label}</a>;
-  return (
-    <button className="button button--outline" type="button" aria-haspopup="dialog"
-      onClick={() => onSample(item)}>
-      {item.label}（見本）
-    </button>
   );
 }
 
@@ -52,14 +42,6 @@ function revealImages() {
 
 export function App() {
   useEffect(revealImages, []);
-  const dialog = useRef(null);
-  const [notice, setNotice] = useState(null);
-
-  function openSample(item) {
-    setNotice(item);
-    dialog.current.showModal();
-  }
-
   return (
     <>
       <a className="skip-link" href="#main">本文へ移動する</a>
@@ -121,9 +103,6 @@ export function App() {
               <figcaption>{content.location.area} · {content.location.mapLabel}。{content.location.mapNote}</figcaption>
             </figure>
           )}
-          <div className="social-links">
-            {content.socials.map(item => <SampleLink key={item.label} item={item} onSample={openSample} />)}
-          </div>
         </section>
 
         <section className="closing photo-panel" aria-labelledby="closing-title">
@@ -134,11 +113,6 @@ export function App() {
           </div>
         </section>
       </main>
-      <dialog ref={dialog} className="sample-dialog" aria-labelledby="notice-title" aria-describedby="notice-copy">
-        <h2 id="notice-title">{notice?.label}（見本）</h2>
-        <p id="notice-copy">{notice?.notice}</p>
-        <form method="dialog"><button className="button" type="submit" autoFocus>閉じる</button></form>
-      </dialog>
     </>
   );
 }
