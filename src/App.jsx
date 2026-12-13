@@ -96,11 +96,14 @@ export function App() {
               <p className="menu-price"><strong>{price}円</strong>（{content.offer.taxLabel}）</p>
             </div>
           </div>
-          {content.menuExtras.map(item => (
-            <div className="menu-item--stacked" key={item.name}>
+          {content.menuExtras.map((item, index) => (
+            <div className={index === 0 ? 'menu-item' : 'menu-item--stacked'}
+              style={index === 0 ? { marginTop: '1.5rem' } : undefined} key={item.name}>
               <Photo image={item.image} />
-              <h3>{item.name}</h3>
-              <p className="menu-price"><strong>{priceFormatter.format(item.price)}円</strong>（{content.offer.taxLabel}）</p>
+              <div>
+                <h3>{item.name}</h3>
+                <p className="menu-price"><strong>{priceFormatter.format(item.price)}円</strong>（{content.offer.taxLabel}）</p>
+              </div>
             </div>
           ))}
           <a className="access-link" href="#access">{content.location.accessLabel}<span aria-hidden="true"> ›</span></a>
