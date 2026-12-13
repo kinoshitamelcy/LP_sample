@@ -104,43 +104,18 @@ h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
   .menu-item--stacked { width: 100%; }
 }
 
-/* A translucent veil moves away from the left edge of each image. */
+/* Fade in photos once when they enter the viewport. */
 @media (prefers-reduced-motion: no-preference) {
-  .menu-item, .menu-item--stacked, .sample-map { position: relative; isolation: isolate; }
-
-  :is(.photo-panel, .menu-item, .menu-item--stacked, .sample-map):has(> :is(.image-reveal-pending, .image-reveal-active))::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: 100%;
-    aspect-ratio: 1.75;
-    border-radius: .5rem;
-    background: rgb(255 255 255 / 64%);
-    pointer-events: none;
-    z-index: 1;
+  :is(.photo-panel, .menu-item, .menu-item--stacked) > .image-reveal-pending {
+    opacity: 0;
   }
 
-  .photo-panel:has(> :is(.image-reveal-pending, .image-reveal-active))::before {
-    inset: 0;
-    aspect-ratio: auto;
-    border-radius: 0;
-    z-index: -1;
+  :is(.photo-panel, .menu-item, .menu-item--stacked) > .image-reveal-active {
+    animation: photo-fade-in 1.25s ease-out both;
   }
 
-  .menu-item:has(> :is(.image-reveal-pending, .image-reveal-active))::before {
-    grid-area: 1 / 1;
-  }
-
-  .sample-map:has(> :is(.image-reveal-pending, .image-reveal-active))::before {
-    aspect-ratio: 658 / 229;
-  }
-
-  :is(.photo-panel, .menu-item, .menu-item--stacked, .sample-map):has(> .image-reveal-active)::before {
-    animation: lift-image-veil 1.25s ease-in-out both;
-  }
-
-  @keyframes lift-image-veil {
-    from { clip-path: inset(0 0 0 0); }
-    to { clip-path: inset(0 0 0 100%); }
+  @keyframes photo-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
